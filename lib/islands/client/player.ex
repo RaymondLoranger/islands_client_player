@@ -34,7 +34,7 @@ defmodule Islands.Client.Player do
   end
 
   def play(_error) do
-    self() |> Process.exit(:normal)
+    Process.exit(self(), :normal)
   end
 
   ## Private functions
@@ -42,7 +42,7 @@ defmodule Islands.Client.Player do
   @spec continue(State.t()) :: no_return
   defp continue(%State{tally: %Tally{game_state: :game_over}} = state) do
     # This player was notified of the `:game_over` game state.
-    # The oppponent player caused the `:game_over` game state.
+    # The opponent player caused the `:game_over` game state.
     GameOver.exit(state, end_game: false)
   end
 
