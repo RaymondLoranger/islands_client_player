@@ -4,7 +4,7 @@ defmodule Islands.Client.Player.MixProject do
   def project do
     [
       app: :islands_client_player,
-      version: "0.1.47",
+      version: "0.1.48",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Islands Client Player",
